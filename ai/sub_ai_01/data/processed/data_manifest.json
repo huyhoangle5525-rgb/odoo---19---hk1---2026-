@@ -1,0 +1,87 @@
+{
+  "task": "ODS-22 (SUB-AI-01: Non-renewal Prediction)",
+  "generated_at_utc": "2026-12-22T15:46:25.158977Z",
+  "source_type": "synthetic_demo",
+  "raw_input_file": "data/raw/demo_odoo_subscriptions.csv",
+  "raw_input_sha256": "4ae346d112193435d0d4b2a70b94e554b04668b933efa664177528ed9714c4e1",
+  "protocol_params": {
+    "observation_end_date": "2026-12-22",
+    "horizon_days": 30,
+    "grace_window_days": 14,
+    "random_seed": 42,
+    "split_strategy": "temporal_by_period_end_date + partner_id_disjoint (70/15/15)"
+  },
+  "counts": {
+    "raw_rows": 2800,
+    "labeled_rows": 2477,
+    "unique_labeled_partners": 2477,
+    "censored_rows": 323
+  },
+  "feature_columns": [
+    "recency_days",
+    "frequency_90d",
+    "monetary_total",
+    "plan_tier",
+    "billing_cycle_days",
+    "mrr_amount",
+    "tenure_months",
+    "auto_renew_enabled",
+    "late_payments_180d",
+    "support_tickets_90d",
+    "usage_ratio_30d_vs_90d",
+    "plan_downgrades_180d"
+  ],
+  "target_column": "label_non_renewal",
+  "excluded_leakage_columns": [
+    "cancel_date",
+    "cancel_reason",
+    "final_state_after_grace",
+    "payment_status_after_end",
+    "renewal_order_id",
+    "renewed_at"
+  ],
+  "leakage_checks": {
+    "min_entities_2000_passed": true,
+    "entity_disjoint_passed": true,
+    "temporal_order_passed": true,
+    "no_censored_in_splits_passed": true,
+    "no_forbidden_columns_passed": true
+  },
+  "splits": {
+    "train": {
+      "file": "data/processed/train.csv",
+      "sha256": "af9d33283caa2dbbcd48309f3f895f9c57490b1cd9508e7ac51a62c332c4f7e4",
+      "rows": 1733,
+      "unique_partners": 1733,
+      "non_renewal_count": 303,
+      "non_renewal_rate": 0.1748,
+      "period_end_min": "2025-06-30",
+      "period_end_max": "2026-07-07"
+    },
+    "val": {
+      "file": "data/processed/val.csv",
+      "sha256": "c993158a54c5280877359e6a15560fb9f10164a624c5e2334d41d8da632503ed",
+      "rows": 371,
+      "unique_partners": 371,
+      "non_renewal_count": 63,
+      "non_renewal_rate": 0.1698,
+      "period_end_min": "2026-07-07",
+      "period_end_max": "2026-09-18"
+    },
+    "test": {
+      "file": "data/processed/test.csv",
+      "sha256": "150c335c2abdc887da69a880b5e71d6fe8c39b2e039baa034413d13f8a04b398",
+      "rows": 373,
+      "unique_partners": 373,
+      "non_renewal_count": 58,
+      "non_renewal_rate": 0.1555,
+      "period_end_min": "2026-09-19",
+      "period_end_max": "2026-12-08"
+    },
+    "censored": {
+      "file": "data/processed/censored.csv",
+      "sha256": "bfdb6bf32d6ea49cb6b7610e791fcc88396896622cb0e71c79a0faeb064ecda7",
+      "rows": 323
+    }
+  }
+}
