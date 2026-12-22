@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sub_subscription,sub.subscription,model_sub_subscription,base.group_user,1,1,1,1
+access_sub_billing_period,sub.billing.period,model_sub_billing_period,base.group_user,1,1,1,1
+access_sub_change,sub.change,model_sub_change,base.group_user,1,1,1,1
+access_sub_usage_event,sub.usage.event,model_sub_usage_event,base.group_user,1,1,1,1

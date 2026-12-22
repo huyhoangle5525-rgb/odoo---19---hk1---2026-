@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_sub_list" model="ir.ui.view">
+        <field name="name">sub.subscription.list</field>
+        <field name="model">sub.subscription</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_name"/>
+                <field name="price_unit"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_sub" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">sub.subscription</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_sub_root" name="ERP Subscriptions" sequence="10"/>
+    <menuitem id="menu_sub_list" name="Subscriptions" parent="menu_sub_root" action="action_sub"/>
+</odoo>
