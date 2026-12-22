@@ -1,0 +1,64 @@
+{
+  "task": "ODS-23 (Two Baselines - Same Split & Input)",
+  "features": [
+    "recency_days",
+    "frequency_90d",
+    "monetary_total",
+    "billing_cycle_days",
+    "mrr_amount",
+    "tenure_months",
+    "auto_renew_enabled",
+    "late_payments_180d",
+    "support_tickets_90d",
+    "usage_ratio_30d_vs_90d",
+    "plan_downgrades_180d",
+    "plan_tier"
+  ],
+  "split_rows": {
+    "train": 1733,
+    "val": 371,
+    "test": 373
+  },
+  "models": {
+    "baseline_1_logistic_regression_rfm": {
+      "val": {
+        "threshold": 0.58,
+        "pr_auc": 0.4801,
+        "roc_auc": 0.791,
+        "f1": 0.4969,
+        "precision": 0.4082,
+        "recall": 0.6349,
+        "brier_score": 0.1867
+      },
+      "test": {
+        "threshold": 0.58,
+        "pr_auc": 0.4372,
+        "roc_auc": 0.7766,
+        "f1": 0.4417,
+        "precision": 0.3429,
+        "recall": 0.6207,
+        "brier_score": 0.1961
+      }
+    },
+    "baseline_2_random_forest": {
+      "val": {
+        "threshold": 0.56,
+        "pr_auc": 0.4536,
+        "roc_auc": 0.7671,
+        "f1": 0.5231,
+        "precision": 0.5075,
+        "recall": 0.5397,
+        "brier_score": 0.1771
+      },
+      "test": {
+        "threshold": 0.56,
+        "pr_auc": 0.3018,
+        "roc_auc": 0.7136,
+        "f1": 0.3252,
+        "precision": 0.3077,
+        "recall": 0.3448,
+        "brier_score": 0.1923
+      }
+    }
+  }
+}
